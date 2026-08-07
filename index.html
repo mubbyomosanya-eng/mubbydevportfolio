@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,34 +23,151 @@
             scroll-behavior: smooth;
         }
 
+        /* ── CSS Variables (Themes) ── */
         :root {
-            --primary: #0af;
-            --primary-glow: rgba(0, 170, 255, 0.35);
-            --accent: #ffd166;
-            --accent-glow: rgba(255, 209, 102, 0.3);
-            --neon-green: #00ff9d;
-            --neon-pink: #ff2d78;
-            --dark: #060c14;
-            --dark-2: #0a1628;
-            --dark-3: #0f2040;
-            --glass: rgba(10, 22, 40, 0.6);
-            --glass-border: rgba(0, 170, 255, 0.18);
-            --glass-border-bright: rgba(0, 170, 255, 0.55);
-            --text: #e8f4ff;
-            --text-muted: #6a8aaa;
+            /* shared */
             --font-display: 'Syne', sans-serif;
             --font-mono: 'Space Mono', monospace;
             --font-body: 'DM Sans', sans-serif;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --shadow-neon: 0 0 20px rgba(0, 170, 255, 0.4), 0 0 60px rgba(0, 170, 255, 0.15);
+            --radius: 16px;
+        }
+
+        /* Dark Theme (default) */
+        [data-theme="dark"] {
+            --bg-primary: #08080a;
+            --bg-secondary: #0e0e12;
+            --bg-tertiary: #14141c;
+            --bg-card: rgba(18, 18, 30, 0.75);
+            --bg-card-hover: rgba(24, 24, 40, 0.85);
+            --bg-glass: rgba(12, 12, 22, 0.6);
+            --bg-input: rgba(0, 0, 0, 0.4);
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --border-bright: rgba(0, 170, 255, 0.25);
+            --accent: #0af;
+            --accent-dim: rgba(0, 170, 255, 0.12);
+            --accent-glow: rgba(0, 170, 255, 0.2);
+            --accent-glow-strong: rgba(0, 170, 255, 0.35);
+            --shadow-neon: 0 0 20px rgba(0, 170, 255, 0.25), 0 0 60px rgba(0, 170, 255, 0.08);
+            --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --hero-bg-1: rgba(0, 100, 200, 0.10);
+            --hero-bg-2: rgba(0, 200, 150, 0.04);
+            --grid-line: rgba(0, 170, 255, 0.04);
+            --scanline: rgba(0, 170, 255, 0.010);
+            --glitch-text-shadow: 0 0 20px rgba(0, 170, 255, 0.2);
+            --status-dot-shadow: 0 0 6px var(--accent);
+            --whatsapp-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            --whatsapp-shadow-hover: 0 6px 28px rgba(37, 211, 102, 0.5);
+            --scrollbar-thumb: rgba(0, 170, 255, 0.25);
+            --scrollbar-thumb-hover: var(--accent);
+            --bracket-color: var(--accent);
+            --bracket-bg: rgba(0, 170, 255, 0.05);
+            --bracket-border: rgba(0, 170, 255, 0.15);
+            --tag-bg: rgba(0, 170, 255, 0.06);
+            --tag-border: rgba(0, 170, 255, 0.12);
+            --tag-hover-bg: rgba(0, 170, 255, 0.14);
+            --tag-accent-bg: rgba(255, 209, 102, 0.06);
+            --tag-accent-border: rgba(255, 209, 102, 0.12);
+            --tag-green-bg: rgba(0, 255, 157, 0.04);
+            --tag-green-border: rgba(0, 255, 157, 0.10);
+            --terminal-bg: rgba(0, 0, 0, 0.5);
+            --terminal-border: rgba(0, 255, 157, 0.10);
+            --filter-bg: transparent;
+            --filter-border: rgba(255, 255, 255, 0.06);
+            --filter-active-bg: rgba(0, 170, 255, 0.08);
+            --filter-active-border: rgba(0, 170, 255, 0.25);
+            --footer-bg: var(--bg-secondary);
+            --footer-border: var(--border-color);
+            --hud-bar-bg: rgba(0, 170, 255, 0.03);
+            --hud-bar-border: rgba(0, 170, 255, 0.06);
+            --cmd-overlay-bg: rgba(8, 8, 10, 0.92);
+            --cmd-box-bg: var(--bg-secondary);
+            --cmd-item-hover: rgba(0, 170, 255, 0.08);
+            --cmd-border: var(--border-color);
+            --cmd-border-bright: var(--border-bright);
+            --skill-track-bg: rgba(255, 255, 255, 0.04);
+            --skill-fill: linear-gradient(90deg, var(--accent), #00cc88);
+            --skill-fill-accent: linear-gradient(90deg, #ffd166, #ff9f43);
+            --skill-fill-green: linear-gradient(90deg, #00ff9d, #00d4aa);
+            --welcome-bg: linear-gradient(135deg, #001a33 0%, #003366 50%, #004488 100%);
+            --welcome-text: white;
+            --welcome-sub: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg-primary: #f0f0f4;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e8e8ee;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-card-hover: rgba(255, 255, 255, 0.95);
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-input: rgba(0, 0, 0, 0.04);
+            --text-primary: #111118;
+            --text-secondary: #44445a;
+            --text-muted: #6a6a7a;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --border-bright: rgba(0, 100, 200, 0.25);
+            --accent: #0066cc;
+            --accent-dim: rgba(0, 100, 200, 0.10);
+            --accent-glow: rgba(0, 100, 200, 0.15);
+            --accent-glow-strong: rgba(0, 100, 200, 0.30);
+            --shadow-neon: 0 0 20px rgba(0, 100, 200, 0.15), 0 0 60px rgba(0, 100, 200, 0.04);
+            --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.10);
+            --hero-bg-1: rgba(0, 100, 200, 0.06);
+            --hero-bg-2: rgba(0, 200, 150, 0.03);
+            --grid-line: rgba(0, 100, 200, 0.04);
+            --scanline: rgba(0, 100, 200, 0.008);
+            --glitch-text-shadow: 0 0 20px rgba(0, 100, 200, 0.10);
+            --status-dot-shadow: 0 0 6px rgba(0, 100, 200, 0.3);
+            --whatsapp-shadow: 0 4px 20px rgba(37, 211, 102, 0.25);
+            --whatsapp-shadow-hover: 0 6px 28px rgba(37, 211, 102, 0.4);
+            --scrollbar-thumb: rgba(0, 100, 200, 0.2);
+            --scrollbar-thumb-hover: var(--accent);
+            --bracket-color: var(--accent);
+            --bracket-bg: rgba(0, 100, 200, 0.04);
+            --bracket-border: rgba(0, 100, 200, 0.10);
+            --tag-bg: rgba(0, 100, 200, 0.04);
+            --tag-border: rgba(0, 100, 200, 0.08);
+            --tag-hover-bg: rgba(0, 100, 200, 0.10);
+            --tag-accent-bg: rgba(255, 209, 102, 0.06);
+            --tag-accent-border: rgba(255, 209, 102, 0.10);
+            --tag-green-bg: rgba(0, 200, 120, 0.04);
+            --tag-green-border: rgba(0, 200, 120, 0.08);
+            --terminal-bg: rgba(0, 0, 0, 0.04);
+            --terminal-border: rgba(0, 200, 120, 0.08);
+            --filter-bg: rgba(0, 0, 0, 0.02);
+            --filter-border: rgba(0, 0, 0, 0.06);
+            --filter-active-bg: rgba(0, 100, 200, 0.06);
+            --filter-active-border: rgba(0, 100, 200, 0.20);
+            --footer-bg: var(--bg-secondary);
+            --footer-border: var(--border-color);
+            --hud-bar-bg: rgba(0, 100, 200, 0.02);
+            --hud-bar-border: rgba(0, 100, 200, 0.04);
+            --cmd-overlay-bg: rgba(240, 240, 244, 0.92);
+            --cmd-box-bg: var(--bg-secondary);
+            --cmd-item-hover: rgba(0, 100, 200, 0.06);
+            --cmd-border: var(--border-color);
+            --cmd-border-bright: var(--border-bright);
+            --skill-track-bg: rgba(0, 0, 0, 0.06);
+            --skill-fill: linear-gradient(90deg, var(--accent), #0088aa);
+            --skill-fill-accent: linear-gradient(90deg, #d4a020, #c08020);
+            --skill-fill-green: linear-gradient(90deg, #00aa77, #008866);
+            --welcome-bg: linear-gradient(135deg, #002244 0%, #004488 50%, #0066aa 100%);
+            --welcome-text: white;
+            --welcome-sub: rgba(255, 255, 255, 0.90);
         }
 
         body {
-            background: var(--dark);
-            color: var(--text);
+            background: var(--bg-primary);
+            color: var(--text-primary);
             font-family: var(--font-body);
             overflow-x: hidden;
             cursor: none;
+            transition: background 0.4s ease, color 0.3s ease;
         }
 
         a {
@@ -63,7 +180,7 @@
             position: fixed;
             width: 36px;
             height: 36px;
-            border: 2px solid var(--primary);
+            border: 2px solid var(--accent);
             border-radius: 50%;
             pointer-events: none;
             z-index: 99999;
@@ -75,13 +192,13 @@
             position: fixed;
             width: 6px;
             height: 6px;
-            background: var(--primary);
+            background: var(--accent);
             border-radius: 50%;
             pointer-events: none;
             z-index: 99999;
             transform: translate(-50%, -50%);
             transition: transform 0.05s ease;
-            box-shadow: 0 0 8px var(--primary), 0 0 16px var(--primary);
+            box-shadow: 0 0 8px var(--accent), 0 0 16px var(--accent);
         }
         #cursor-trail {
             position: fixed;
@@ -95,7 +212,7 @@
         body.cursor-hover #cursor-outer {
             width: 52px;
             height: 52px;
-            background: rgba(0, 170, 255, 0.1);
+            background: var(--accent-dim);
             border-color: var(--accent);
             box-shadow: 0 0 20px var(--accent-glow);
         }
@@ -105,7 +222,7 @@
             content: '';
             position: fixed;
             inset: 0;
-            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 170, 255, 0.015) 2px, rgba(0, 170, 255, 0.015) 4px);
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--scanline) 2px, var(--scanline) 4px);
             pointer-events: none;
             z-index: 9998;
             animation: scanlines 8s linear infinite;
@@ -123,7 +240,7 @@
         #cmdoverlay {
             position: fixed;
             inset: 0;
-            background: rgba(6, 12, 20, 0.85);
+            background: var(--cmd-overlay-bg);
             backdrop-filter: blur(12px);
             z-index: 9000;
             display: none;
@@ -134,9 +251,9 @@
             display: flex;
         }
         #cmdbox {
-            background: var(--dark-2);
-            border: 1px solid var(--glass-border-bright);
-            border-radius: 16px;
+            background: var(--cmd-box-bg);
+            border: 1px solid var(--cmd-border-bright);
+            border-radius: var(--radius);
             width: min(600px, 90vw);
             box-shadow: var(--shadow-neon);
             overflow: hidden;
@@ -156,11 +273,11 @@
             display: flex;
             align-items: center;
             padding: 16px 20px;
-            border-bottom: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--cmd-border);
             gap: 12px;
         }
         #cmd-input-wrap i {
-            color: var(--primary);
+            color: var(--accent);
             font-size: 1rem;
         }
         #cmd-input {
@@ -168,10 +285,10 @@
             background: transparent;
             border: none;
             outline: none;
-            color: var(--text);
+            color: var(--text-primary);
             font-family: var(--font-mono);
             font-size: 1rem;
-            caret-color: var(--primary);
+            caret-color: var(--accent);
         }
         #cmd-input::placeholder {
             color: var(--text-muted);
@@ -180,8 +297,8 @@
             font-family: var(--font-mono);
             font-size: 0.7rem;
             color: var(--text-muted);
-            background: rgba(0, 170, 255, 0.1);
-            border: 1px solid var(--glass-border);
+            background: var(--accent-dim);
+            border: 1px solid var(--cmd-border);
             padding: 2px 8px;
             border-radius: 4px;
         }
@@ -208,22 +325,23 @@
             transition: var(--transition);
             font-family: var(--font-body);
             font-size: 0.95rem;
+            color: var(--text-primary);
         }
         .cmd-item:hover,
         .cmd-item.selected {
-            background: rgba(0, 170, 255, 0.12);
-            color: var(--primary);
+            background: var(--cmd-item-hover);
+            color: var(--accent);
         }
         .cmd-item i {
             width: 28px;
             height: 28px;
-            background: rgba(0, 170, 255, 0.1);
+            background: var(--accent-dim);
             border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.85rem;
-            color: var(--primary);
+            color: var(--accent);
             flex-shrink: 0;
         }
         .cmd-item-label {
@@ -233,7 +351,7 @@
             font-family: var(--font-mono);
             font-size: 0.7rem;
             color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--bg-input);
             padding: 2px 7px;
             border-radius: 4px;
         }
@@ -241,7 +359,7 @@
             display: flex;
             gap: 16px;
             padding: 10px 20px;
-            border-top: 1px solid var(--glass-border);
+            border-top: 1px solid var(--cmd-border);
             font-family: var(--font-mono);
             font-size: 0.7rem;
             color: var(--text-muted);
@@ -252,10 +370,11 @@
             gap: 5px;
         }
         .cmd-footer-key kbd {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-input);
+            border: 1px solid var(--cmd-border);
             border-radius: 3px;
             padding: 1px 5px;
+            color: var(--text-secondary);
         }
 
         /* ── header ── */
@@ -266,9 +385,10 @@
             right: 0;
             z-index: 1000;
             padding: 0;
-            background: rgba(6, 12, 20, 0.8);
+            background: var(--bg-glass);
             backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
         .header-inner {
             max-width: 1300px;
@@ -283,14 +403,14 @@
             font-family: var(--font-display);
             font-size: 1.5rem;
             font-weight: 800;
-            color: var(--text);
+            color: var(--text-primary);
             letter-spacing: -0.02em;
         }
         .logo .logo-bracket {
-            color: var(--primary);
+            color: var(--accent);
         }
         .logo .logo-dot {
-            color: var(--accent);
+            color: #ffd166;
         }
 
         .nav-links {
@@ -308,16 +428,23 @@
             border: 1px solid transparent;
         }
         .nav-links a:hover {
-            color: var(--primary);
-            border-color: var(--glass-border);
-            background: rgba(0, 170, 255, 0.07);
+            color: var(--accent);
+            border-color: var(--border-color);
+            background: var(--accent-dim);
         }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .cmd-trigger-btn {
             font-family: var(--font-mono);
             font-size: 0.75rem;
             color: var(--text-muted);
-            background: rgba(0, 170, 255, 0.07);
-            border: 1px solid var(--glass-border);
+            background: var(--accent-dim);
+            border: 1px solid var(--border-color);
             padding: 6px 14px;
             border-radius: 8px;
             cursor: pointer;
@@ -327,16 +454,51 @@
             transition: var(--transition);
         }
         .cmd-trigger-btn:hover {
-            color: var(--primary);
-            border-color: var(--glass-border-bright);
-            box-shadow: 0 0 12px var(--primary-glow);
+            color: var(--accent);
+            border-color: var(--border-bright);
+            box-shadow: 0 0 12px var(--accent-glow);
         }
         .cmd-trigger-btn kbd {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 3px;
             padding: 1px 5px;
             font-size: 0.65rem;
+        }
+
+        /* ── Theme Toggle ── */
+        .theme-toggle {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .theme-toggle:hover {
+            color: var(--accent);
+            border-color: var(--border-bright);
+            box-shadow: 0 0 12px var(--accent-glow);
+            transform: rotate(30deg);
+        }
+        .theme-toggle .fa-moon {
+            display: none;
+        }
+        .theme-toggle .fa-sun {
+            display: inline-block;
+        }
+        [data-theme="light"] .theme-toggle .fa-moon {
+            display: inline-block;
+        }
+        [data-theme="light"] .theme-toggle .fa-sun {
+            display: none;
         }
 
         /* ── HUD status bar ── */
@@ -345,8 +507,8 @@
             margin: 0 auto;
             padding: 0 24px;
             height: 28px;
-            background: rgba(0, 170, 255, 0.04);
-            border-bottom: 1px solid rgba(0, 170, 255, 0.08);
+            background: var(--hud-bar-bg);
+            border-bottom: 1px solid var(--hud-bar-border);
             display: flex;
             align-items: center;
             gap: 24px;
@@ -354,6 +516,7 @@
             font-size: 0.62rem;
             color: var(--text-muted);
             letter-spacing: 0.05em;
+            transition: background 0.3s, border-color 0.3s;
         }
         .hud-item {
             display: flex;
@@ -364,18 +527,18 @@
             width: 5px;
             height: 5px;
             border-radius: 50%;
-            background: var(--neon-green);
-            box-shadow: 0 0 6px var(--neon-green);
+            background: #00ff9d;
+            box-shadow: 0 0 6px #00ff9d;
             animation: blink 2s infinite;
         }
         .hud-dot.yellow {
-            background: var(--accent);
-            box-shadow: 0 0 6px var(--accent);
+            background: #ffd166;
+            box-shadow: 0 0 6px #ffd166;
             animation-delay: 0.5s;
         }
         .hud-dot.pink {
-            background: var(--neon-pink);
-            box-shadow: 0 0 6px var(--neon-pink);
+            background: #ff2d78;
+            box-shadow: 0 0 6px #ff2d78;
             animation-delay: 1s;
         }
         @keyframes blink {
@@ -408,18 +571,20 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0, 119, 182, 0.18) 0%, transparent 70%),
-                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0, 255, 157, 0.06) 0%, transparent 60%),
-                var(--dark);
+                radial-gradient(ellipse 80% 60% at 60% 40%, var(--hero-bg-1) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, var(--hero-bg-2) 0%, transparent 60%),
+                var(--bg-primary);
+            transition: background 0.4s ease;
         }
         .grid-bg {
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(0, 170, 255, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 170, 255, 0.06) 1px, transparent 1px);
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
             background-size: 48px 48px;
             mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 30%, transparent 100%);
+            transition: background-image 0.4s ease;
         }
         .hero-inner {
             max-width: 1300px;
@@ -435,7 +600,7 @@
         .hero-label {
             font-family: var(--font-mono);
             font-size: 0.75rem;
-            color: var(--primary);
+            color: var(--accent);
             letter-spacing: 0.15em;
             text-transform: uppercase;
             margin-bottom: 16px;
@@ -447,7 +612,7 @@
             content: '';
             width: 24px;
             height: 1px;
-            background: var(--primary);
+            background: var(--accent);
         }
         h1.hero-title {
             font-family: var(--font-display);
@@ -456,21 +621,22 @@
             line-height: 0.95;
             letter-spacing: -0.03em;
             margin-bottom: 24px;
+            color: var(--text-primary);
         }
         h1.hero-title .highlight {
             color: transparent;
-            background: linear-gradient(135deg, var(--primary), var(--neon-green));
+            background: linear-gradient(135deg, var(--accent), #00cc88);
             -webkit-background-clip: text;
             background-clip: text;
             display: block;
         }
         h1.hero-title .accent-word {
-            color: var(--accent);
-            text-shadow: 0 0 30px var(--accent-glow);
+            color: #ffd166;
+            text-shadow: 0 0 30px rgba(255, 209, 102, 0.25);
         }
         .hero-desc {
             font-size: 1.1rem;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             line-height: 1.7;
             max-width: 480px;
             margin-bottom: 36px;
@@ -496,25 +662,24 @@
             text-transform: uppercase;
         }
         .btn-glow.primary {
-            background: var(--primary);
-            color: var(--dark);
-            box-shadow: 0 0 20px var(--primary-glow);
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 20px var(--accent-glow);
         }
         .btn-glow.primary:hover {
-            box-shadow: 0 0 35px rgba(0, 170, 255, 0.6);
+            box-shadow: 0 0 35px var(--accent-glow-strong);
             transform: translateY(-2px);
         }
         .btn-glow.outline {
             background: transparent;
-            color: var(--primary);
-            border: 1px solid var(--glass-border-bright);
+            color: var(--accent);
+            border: 1px solid var(--border-bright);
         }
         .btn-glow.outline:hover {
-            background: rgba(0, 170, 255, 0.1);
+            background: var(--accent-dim);
             transform: translateY(-2px);
         }
 
-        /* Hero right: HUD frame */
         .hero-hud {
             position: relative;
             display: flex;
@@ -522,9 +687,9 @@
             gap: 16px;
         }
         .hud-frame {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
             padding: 24px;
             backdrop-filter: blur(10px);
             position: relative;
@@ -538,11 +703,11 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
         }
         .hud-frame:hover {
-            border-color: var(--glass-border-bright);
-            box-shadow: 0 0 30px var(--primary-glow);
+            border-color: var(--border-bright);
+            box-shadow: 0 0 30px var(--accent-glow);
         }
         .hud-frame-label {
             font-family: var(--font-mono);
@@ -564,8 +729,8 @@
             font-family: var(--font-display);
             font-size: 2.2rem;
             font-weight: 800;
-            color: var(--primary);
-            text-shadow: 0 0 20px var(--primary-glow);
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent-glow);
             line-height: 1;
         }
         .hud-stat-label {
@@ -593,22 +758,22 @@
         .skill-bar-track {
             flex: 1;
             height: 3px;
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--skill-track-bg);
             border-radius: 2px;
             overflow: hidden;
         }
         .skill-bar-fill {
             height: 100%;
             border-radius: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--neon-green));
-            box-shadow: 0 0 8px var(--primary);
+            background: var(--skill-fill);
+            box-shadow: 0 0 8px var(--accent-glow);
             transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
             width: 0;
         }
         .skill-bar-row span:last-child {
             width: 32px;
             text-align: right;
-            color: var(--primary);
+            color: var(--accent);
         }
         .status-grid {
             display: grid;
@@ -627,8 +792,8 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--neon-green);
-            box-shadow: 0 0 6px var(--neon-green);
+            background: #00ff9d;
+            box-shadow: var(--status-dot-shadow);
             flex-shrink: 0;
             animation: blink 2s infinite;
         }
@@ -641,26 +806,26 @@
         .hud-corner.tl {
             top: 6px;
             left: 6px;
-            border-top: 1px solid var(--primary);
-            border-left: 1px solid var(--primary);
+            border-top: 1px solid var(--accent);
+            border-left: 1px solid var(--accent);
         }
         .hud-corner.tr {
             top: 6px;
             right: 6px;
-            border-top: 1px solid var(--primary);
-            border-right: 1px solid var(--primary);
+            border-top: 1px solid var(--accent);
+            border-right: 1px solid var(--accent);
         }
         .hud-corner.bl {
             bottom: 6px;
             left: 6px;
-            border-bottom: 1px solid var(--primary);
-            border-left: 1px solid var(--primary);
+            border-bottom: 1px solid var(--accent);
+            border-left: 1px solid var(--accent);
         }
         .hud-corner.br {
             bottom: 6px;
             right: 6px;
-            border-bottom: 1px solid var(--primary);
-            border-right: 1px solid var(--primary);
+            border-bottom: 1px solid var(--accent);
+            border-right: 1px solid var(--accent);
         }
 
         /* ── section wrapper ── */
@@ -678,7 +843,7 @@
         .section-eyebrow {
             font-family: var(--font-mono);
             font-size: 0.72rem;
-            color: var(--primary);
+            color: var(--accent);
             letter-spacing: 0.18em;
             text-transform: uppercase;
             margin-bottom: 12px;
@@ -691,7 +856,7 @@
             flex: 1;
             height: 1px;
             max-width: 60px;
-            background: var(--primary);
+            background: var(--accent);
             opacity: 0.5;
         }
         .section-title {
@@ -700,6 +865,7 @@
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.05;
+            color: var(--text-primary);
         }
         .section-title .dim {
             color: var(--text-muted);
@@ -713,8 +879,8 @@
             gap: 16px;
         }
         .bento-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 28px;
             backdrop-filter: blur(10px);
@@ -729,12 +895,14 @@
             left: 0;
             right: 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(0, 170, 255, 0.4), transparent);
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.3;
         }
         .bento-card:hover {
-            border-color: var(--glass-border-bright);
+            border-color: var(--border-bright);
             transform: translateY(-4px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px var(--primary-glow);
+            box-shadow: var(--shadow-card), 0 0 30px var(--accent-glow);
+            background: var(--bg-card-hover);
         }
         .bento-card.span-7 {
             grid-column: span 7;
@@ -774,10 +942,11 @@
             font-size: 1.4rem;
             font-weight: 700;
             margin-bottom: 10px;
+            color: var(--text-primary);
         }
         .bento-body {
             font-size: 0.9rem;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             line-height: 1.65;
         }
 
@@ -785,8 +954,8 @@
             font-family: var(--font-display);
             font-size: 5rem;
             font-weight: 800;
-            color: var(--primary);
-            opacity: 0.12;
+            color: var(--accent);
+            opacity: 0.06;
             position: absolute;
             top: -10px;
             right: 16px;
@@ -805,41 +974,41 @@
             font-size: 0.7rem;
             padding: 5px 12px;
             border-radius: 6px;
-            background: rgba(0, 170, 255, 0.08);
-            border: 1px solid rgba(0, 170, 255, 0.2);
-            color: var(--primary);
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            color: var(--accent);
             transition: var(--transition);
         }
         .tech-tag:hover {
-            background: rgba(0, 170, 255, 0.18);
-            box-shadow: 0 0 10px var(--primary-glow);
+            background: var(--tag-hover-bg);
+            box-shadow: 0 0 10px var(--accent-glow);
         }
         .tech-tag.accent {
-            background: rgba(255, 209, 102, 0.08);
-            border-color: rgba(255, 209, 102, 0.2);
-            color: var(--accent);
+            background: var(--tag-accent-bg);
+            border-color: var(--tag-accent-border);
+            color: #ffd166;
         }
         .tech-tag.green {
-            background: rgba(0, 255, 157, 0.06);
-            border-color: rgba(0, 255, 157, 0.2);
-            color: var(--neon-green);
+            background: var(--tag-green-bg);
+            border-color: var(--tag-green-border);
+            color: #00ff9d;
         }
 
         .avail-card {
-            background: linear-gradient(135deg, rgba(0, 255, 157, 0.08), rgba(0, 170, 255, 0.06));
-            border-color: rgba(0, 255, 157, 0.2);
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.06), var(--accent-dim));
+            border-color: rgba(0, 255, 157, 0.12);
         }
         .avail-badge {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: rgba(0, 255, 157, 0.12);
-            border: 1px solid rgba(0, 255, 157, 0.3);
+            background: rgba(0, 255, 157, 0.10);
+            border: 1px solid rgba(0, 255, 157, 0.20);
             border-radius: 50px;
             padding: 6px 14px;
             font-family: var(--font-mono);
             font-size: 0.72rem;
-            color: var(--neon-green);
+            color: #00ff9d;
             margin-bottom: 12px;
         }
 
@@ -847,10 +1016,10 @@
             font-family: var(--font-display);
             font-size: 3.5rem;
             font-weight: 800;
-            color: var(--primary);
+            color: var(--accent);
             position: relative;
             display: inline-block;
-            text-shadow: 0 0 20px var(--primary-glow);
+            text-shadow: var(--glitch-text-shadow);
             animation: glitch-anim 6s infinite;
         }
         @keyframes glitch-anim {
@@ -863,17 +1032,17 @@
             92% {
                 clip-path: inset(40% 0 50% 0);
                 transform: translate(-4px, 0);
-                color: var(--neon-pink);
+                color: #ff2d78;
             }
             94% {
                 clip-path: inset(20% 0 60% 0);
                 transform: translate(4px, 0);
-                color: var(--neon-green);
+                color: #00ff9d;
             }
             96% {
                 clip-path: none;
                 transform: none;
-                color: var(--primary);
+                color: var(--accent);
             }
             97% {
                 clip-path: inset(60% 0 20% 0);
@@ -886,14 +1055,14 @@
         }
 
         .mini-terminal {
-            background: rgba(0, 0, 0, 0.4);
+            background: var(--terminal-bg);
             border-radius: 8px;
             padding: 14px;
             font-family: var(--font-mono);
             font-size: 0.72rem;
-            color: var(--neon-green);
+            color: #00ff9d;
             line-height: 1.8;
-            border: 1px solid rgba(0, 255, 157, 0.15);
+            border: 1px solid var(--terminal-border);
             margin-top: 8px;
         }
         .terminal-line::before {
@@ -901,14 +1070,14 @@
             color: var(--text-muted);
         }
         .terminal-output {
-            color: var(--text-muted);
+            color: var(--text-secondary);
             padding-left: 12px;
         }
         .terminal-cursor {
             display: inline-block;
             width: 8px;
             height: 12px;
-            background: var(--neon-green);
+            background: #00ff9d;
             animation: cursor-blink 1s infinite;
             vertical-align: text-bottom;
         }
@@ -925,7 +1094,8 @@
 
         /* ── skills section ── */
         #skills {
-            background: rgba(0, 0, 0, 0.2);
+            background: var(--bg-secondary);
+            transition: background 0.4s ease;
         }
         .skills-bento {
             display: grid;
@@ -933,16 +1103,17 @@
             gap: 16px;
         }
         .skill-category-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
             padding: 28px;
             backdrop-filter: blur(10px);
             transition: var(--transition);
         }
         .skill-category-card:hover {
-            border-color: var(--glass-border-bright);
-            box-shadow: 0 0 30px var(--primary-glow);
+            border-color: var(--border-bright);
+            box-shadow: 0 0 30px var(--accent-glow);
+            background: var(--bg-card-hover);
         }
         .cat-header {
             display: flex;
@@ -954,18 +1125,19 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
-            background: rgba(0, 170, 255, 0.1);
-            border: 1px solid var(--glass-border);
+            background: var(--accent-dim);
+            border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.1rem;
-            color: var(--primary);
+            color: var(--accent);
         }
         .cat-name {
             font-family: var(--font-display);
             font-size: 1.1rem;
             font-weight: 700;
+            color: var(--text-primary);
         }
         .skill-row {
             margin-bottom: 16px;
@@ -978,49 +1150,48 @@
             margin-bottom: 6px;
         }
         .skill-row-name {
-            color: var(--text);
+            color: var(--text-primary);
         }
         .skill-row-pct {
-            color: var(--primary);
+            color: var(--accent);
         }
         .skill-track {
             height: 4px;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--skill-track-bg);
             border-radius: 2px;
             overflow: hidden;
         }
         .skill-fill {
             height: 100%;
             border-radius: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--neon-green));
-            box-shadow: 0 0 8px var(--primary-glow);
+            background: var(--skill-fill);
+            box-shadow: 0 0 8px var(--accent-glow);
             width: 0;
             transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .skill-fill.accent-bar {
-            background: linear-gradient(90deg, var(--accent), #ff9f43);
-            box-shadow: 0 0 8px var(--accent-glow);
+            background: var(--skill-fill-accent);
+            box-shadow: 0 0 8px rgba(255, 209, 102, 0.25);
         }
         .skill-fill.green-bar {
-            background: linear-gradient(90deg, var(--neon-green), #00d4aa);
-            box-shadow: 0 0 8px rgba(0, 255, 157, 0.3);
+            background: var(--skill-fill-green);
+            box-shadow: 0 0 8px rgba(0, 255, 157, 0.20);
         }
 
-        /* ── TECH STACK (NEW) ── */
+        /* ── TECH STACK ── */
         #tech-stack {
-            background: var(--dark-2);
+            background: var(--bg-primary);
+            transition: background 0.4s ease;
         }
-
         .tech-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
             gap: 20px;
         }
-
         .tech-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
             padding: 28px 18px;
             display: flex;
             flex-direction: column;
@@ -1040,39 +1211,37 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
             opacity: 0;
             transition: var(--transition);
         }
         .tech-card:hover {
-            border-color: var(--glass-border-bright);
+            border-color: var(--border-bright);
             transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px var(--primary-glow);
+            box-shadow: var(--shadow-card), 0 0 30px var(--accent-glow);
+            background: var(--bg-card-hover);
         }
         .tech-card:hover::before {
             opacity: 1;
         }
-
         .tech-card .tech-icon {
             font-size: 2.6rem;
             margin-bottom: 12px;
-            color: var(--primary);
+            color: var(--accent);
             transition: var(--transition);
             line-height: 1;
         }
         .tech-card:hover .tech-icon {
             transform: scale(1.12);
-            color: var(--accent);
+            color: #ffd166;
         }
-
         .tech-card .tech-name {
             font-family: var(--font-display);
             font-size: 0.95rem;
             font-weight: 600;
-            color: var(--text);
+            color: var(--text-primary);
             letter-spacing: -0.01em;
         }
-
         .tech-card .tech-label {
             font-family: var(--font-mono);
             font-size: 0.55rem;
@@ -1082,7 +1251,7 @@
             margin-top: 4px;
         }
 
-        /* individual accent colours for each card via data‑attribute */
+        /* individual accent colours for each card */
         .tech-card[data-color="laravel"] .tech-icon {
             color: #f55247;
         }
@@ -1093,7 +1262,7 @@
             color: #3776ab;
         }
         .tech-card[data-color="nextjs"] .tech-icon {
-            color: #fff;
+            color: var(--text-primary);
         }
         .tech-card[data-color="react"] .tech-icon {
             color: #61dafb;
@@ -1118,8 +1287,8 @@
             gap: 20px;
         }
         .project-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
             overflow: hidden;
             transition: var(--transition);
@@ -1128,9 +1297,10 @@
             flex-direction: column;
         }
         .project-card:hover {
-            border-color: var(--glass-border-bright);
+            border-color: var(--border-bright);
             transform: translateY(-6px);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px var(--primary-glow);
+            box-shadow: var(--shadow-card), 0 0 40px var(--accent-glow);
+            background: var(--bg-card-hover);
         }
         .project-card.large {
             grid-column: span 7;
@@ -1157,12 +1327,12 @@
             align-items: center;
             justify-content: center;
             font-size: 3.5rem;
-            background: linear-gradient(135deg, var(--dark-3), var(--dark-2));
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
         }
         .project-thumb-grid {
             position: absolute;
             inset: 0;
-            background-image: linear-gradient(rgba(0, 170, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 170, 255, 0.06) 1px, transparent 1px);
+            background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
             background-size: 24px 24px;
         }
         .project-glow {
@@ -1171,7 +1341,7 @@
             height: 120px;
             border-radius: 50%;
             filter: blur(40px);
-            opacity: 0.6;
+            opacity: 0.4;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
@@ -1187,10 +1357,11 @@
             font-size: 1.2rem;
             font-weight: 700;
             margin-bottom: 8px;
+            color: var(--text-primary);
         }
         .project-desc {
             font-size: 0.88rem;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             line-height: 1.6;
             margin-bottom: 16px;
             flex: 1;
@@ -1206,9 +1377,9 @@
             font-size: 0.65rem;
             padding: 3px 9px;
             border-radius: 4px;
-            background: rgba(0, 170, 255, 0.08);
-            border: 1px solid rgba(0, 170, 255, 0.18);
-            color: var(--primary);
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            color: var(--accent);
         }
         .project-links {
             display: flex;
@@ -1219,7 +1390,7 @@
             font-size: 0.7rem;
             padding: 6px 14px;
             border-radius: 6px;
-            border: 1px solid var(--glass-border);
+            border: 1px solid var(--border-color);
             color: var(--text-muted);
             transition: var(--transition);
             display: flex;
@@ -1227,9 +1398,9 @@
             gap: 6px;
         }
         .project-link:hover {
-            color: var(--primary);
-            border-color: var(--glass-border-bright);
-            background: rgba(0, 170, 255, 0.08);
+            color: var(--accent);
+            border-color: var(--border-bright);
+            background: var(--accent-dim);
         }
 
         .filter-tabs {
@@ -1243,8 +1414,8 @@
             font-size: 0.72rem;
             padding: 7px 18px;
             border-radius: 6px;
-            background: transparent;
-            border: 1px solid var(--glass-border);
+            background: var(--filter-bg);
+            border: 1px solid var(--filter-border);
             color: var(--text-muted);
             cursor: pointer;
             transition: var(--transition);
@@ -1252,14 +1423,15 @@
         }
         .filter-tab.active,
         .filter-tab:hover {
-            background: rgba(0, 170, 255, 0.1);
-            color: var(--primary);
-            border-color: var(--glass-border-bright);
+            background: var(--filter-active-bg);
+            color: var(--accent);
+            border-color: var(--filter-active-border);
         }
 
         /* ── contact ── */
         #contact {
-            background: rgba(0, 0, 0, 0.2);
+            background: var(--bg-secondary);
+            transition: background 0.4s ease;
         }
         .contact-grid {
             display: grid;
@@ -1272,8 +1444,8 @@
             gap: 14px;
         }
         .contact-info-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 20px 22px;
             display: flex;
@@ -1283,22 +1455,23 @@
             backdrop-filter: blur(10px);
         }
         .contact-info-card:hover {
-            border-color: var(--glass-border-bright);
-            box-shadow: 0 0 20px var(--primary-glow);
+            border-color: var(--border-bright);
+            box-shadow: 0 0 20px var(--accent-glow);
             transform: translateX(6px);
+            background: var(--bg-card-hover);
         }
         .ci-icon {
             width: 40px;
             height: 40px;
             flex-shrink: 0;
-            background: rgba(0, 170, 255, 0.1);
-            border: 1px solid var(--glass-border);
+            background: var(--accent-dim);
+            border: 1px solid var(--border-color);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1rem;
-            color: var(--primary);
+            color: var(--accent);
         }
         .ci-label {
             font-family: var(--font-mono);
@@ -1311,6 +1484,7 @@
             font-size: 0.9rem;
             font-weight: 500;
             margin-top: 2px;
+            color: var(--text-primary);
         }
         .social-row {
             display: flex;
@@ -1321,8 +1495,8 @@
         .social-btn {
             width: 40px;
             height: 40px;
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -1333,15 +1507,16 @@
             backdrop-filter: blur(10px);
         }
         .social-btn:hover {
-            color: var(--primary);
-            border-color: var(--glass-border-bright);
-            box-shadow: 0 0 14px var(--primary-glow);
+            color: var(--accent);
+            border-color: var(--border-bright);
+            box-shadow: 0 0 14px var(--accent-glow);
             transform: translateY(-3px);
+            background: var(--bg-card-hover);
         }
 
         .contact-form-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 36px;
             backdrop-filter: blur(10px);
@@ -1360,20 +1535,20 @@
         }
         .form-input {
             width: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--glass-border);
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 12px 16px;
-            color: var(--text);
+            color: var(--text-primary);
             font-family: var(--font-body);
             font-size: 0.95rem;
             outline: none;
             transition: var(--transition);
         }
         .form-input:focus {
-            border-color: var(--glass-border-bright);
-            box-shadow: 0 0 16px var(--primary-glow);
-            background: rgba(0, 170, 255, 0.04);
+            border-color: var(--border-bright);
+            box-shadow: 0 0 16px var(--accent-glow);
+            background: var(--accent-dim);
         }
         .form-input::placeholder {
             color: var(--text-muted);
@@ -1390,9 +1565,10 @@
 
         /* ── footer ── */
         footer {
-            background: var(--dark-2);
-            border-top: 1px solid var(--glass-border);
+            background: var(--footer-bg);
+            border-top: 1px solid var(--footer-border);
             padding: 48px 0 24px;
+            transition: background 0.4s, border-color 0.4s;
         }
         .footer-inner {
             max-width: 1300px;
@@ -1411,6 +1587,7 @@
             font-family: var(--font-display);
             font-size: 1.6rem;
             font-weight: 800;
+            color: var(--text-primary);
         }
         .footer-nav {
             display: flex;
@@ -1425,10 +1602,10 @@
             transition: var(--transition);
         }
         .footer-nav a:hover {
-            color: var(--primary);
+            color: var(--accent);
         }
         .footer-bottom {
-            border-top: 1px solid var(--glass-border);
+            border-top: 1px solid var(--footer-border);
             padding-top: 24px;
             display: flex;
             justify-content: space-between;
@@ -1454,7 +1631,7 @@
         #welcome-screen {
             position: fixed;
             inset: 0;
-            background: linear-gradient(135deg, #023e8a 0%, #0077b6 50%, #00b4d8 100%);
+            background: var(--welcome-bg);
             z-index: 99999;
             display: flex;
             justify-content: center;
@@ -1476,7 +1653,7 @@
             position: absolute;
             font-size: 8rem;
             font-weight: 800;
-            color: var(--accent);
+            color: #ffd166;
             text-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
             opacity: 0;
         }
@@ -1552,21 +1729,21 @@
         }
         .reveal-logo i {
             font-size: 3.5rem;
-            color: var(--accent);
+            color: #ffd166;
         }
         .reveal-logo .logo-text {
             font-family: var(--font-display);
             font-size: 3rem;
             font-weight: 800;
-            color: white;
+            color: var(--welcome-text);
         }
         .reveal-logo .logo-text span {
-            color: var(--accent);
+            color: #ffd166;
         }
         .reveal-tagline {
             font-family: var(--font-mono);
             font-size: 1rem;
-            color: rgba(255, 255, 255, 0.85);
+            color: var(--welcome-sub);
             opacity: 0;
             animation: fadeInReveal 1s 4.2s ease-out forwards;
         }
@@ -1603,37 +1780,37 @@
             justify-content: center;
             font-size: 1.8rem;
             color: white;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            box-shadow: var(--whatsapp-shadow);
             transition: var(--transition);
             z-index: 500;
             cursor: none;
         }
         .whatsapp-float:hover {
             transform: scale(1.1);
-            box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
+            box-shadow: var(--whatsapp-shadow-hover);
         }
 
         ::-webkit-scrollbar {
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: var(--dark);
+            background: var(--bg-primary);
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(0, 170, 255, 0.3);
+            background: var(--scrollbar-thumb);
             border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary);
+            background: var(--scrollbar-thumb-hover);
         }
 
         /* ── mobile nav ── */
         .menu-btn {
             display: none;
-            background: rgba(0, 170, 255, 0.07);
-            border: 1px solid var(--glass-border);
+            background: var(--accent-dim);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
-            color: var(--primary);
+            color: var(--accent);
             font-size: 1.1rem;
             width: 38px;
             height: 38px;
@@ -1643,8 +1820,8 @@
             transition: var(--transition);
         }
         .menu-btn:hover {
-            background: rgba(0, 170, 255, 0.15);
-            border-color: var(--glass-border-bright);
+            background: var(--accent-dim);
+            border-color: var(--border-bright);
         }
 
         #mobile-nav {
@@ -1653,7 +1830,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(6, 12, 20, 0.97);
+            background: var(--bg-primary);
             backdrop-filter: blur(20px);
             z-index: 2000;
             display: flex;
@@ -1671,8 +1848,8 @@
             position: absolute;
             top: 20px;
             right: 20px;
-            background: rgba(0, 170, 255, 0.07);
-            border: 1px solid var(--glass-border);
+            background: var(--accent-dim);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
             color: var(--text-muted);
             font-size: 1.2rem;
@@ -1697,13 +1874,13 @@
         }
         .mobile-nav-link:hover,
         .mobile-nav-link:active {
-            color: var(--primary);
-            background: rgba(0, 170, 255, 0.07);
+            color: var(--accent);
+            background: var(--accent-dim);
         }
         .mobile-nav-num {
             font-family: var(--font-mono);
             font-size: 0.65rem;
-            color: var(--primary);
+            color: var(--accent);
             display: block;
             margin-bottom: 2px;
         }
@@ -1713,9 +1890,9 @@
             font-size: 0.78rem;
             padding: 10px 22px;
             border-radius: 8px;
-            border: 1px solid var(--glass-border-bright);
-            background: rgba(0, 170, 255, 0.08);
-            color: var(--primary);
+            border: 1px solid var(--border-bright);
+            background: var(--accent-dim);
+            color: var(--accent);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -1967,6 +2144,11 @@
             .tech-card .tech-label {
                 font-size: 0.45rem;
             }
+            .header-actions .theme-toggle {
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
+            }
         }
 
         @media(hover:none) {
@@ -2060,12 +2242,18 @@
                 <li><a href="#portfolio">projects</a></li>
                 <li><a href="#contact">contact</a></li>
             </ul>
-            <button class="cmd-trigger-btn" id="openCmd">
-                <i class="fa fa-search"></i> Quick Nav <kbd>⌘K</kbd>
-            </button>
-            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-                <i class="fa fa-bars"></i>
-            </button>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-regular fa-sun"></i>
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+                <button class="cmd-trigger-btn" id="openCmd">
+                    <i class="fa fa-search"></i> Quick Nav <kbd>⌘K</kbd>
+                </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -2137,8 +2325,8 @@
                     <div class="status-grid">
                         <div class="status-item"><div class="status-dot"></div>Available for work</div>
                         <div class="status-item"><div class="status-dot"></div>Web Dev</div>
-                        <div class="status-item"><div class="status-dot" style="background:var(--accent);box-shadow:0 0 6px var(--accent);"></div>Game Dev</div>
-                        <div class="status-item"><div class="status-dot" style="background:var(--neon-pink);box-shadow:0 0 6px var(--neon-pink);"></div>3D / VFX</div>
+                        <div class="status-item"><div class="status-dot" style="background:#ffd166;box-shadow:0 0 6px #ffd166;"></div>Game Dev</div>
+                        <div class="status-item"><div class="status-dot" style="background:#ff2d78;box-shadow:0 0 6px #ff2d78;"></div>3D / VFX</div>
                     </div>
                 </div>
             </div>
@@ -2176,20 +2364,20 @@
                     <div class="bento-label">// career.highlights</div>
                     <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
                         <div style="display:flex;align-items:center;gap:12px;">
-                            <div style="width:3px;height:40px;background:linear-gradient(var(--primary),var(--neon-green));border-radius:2px;flex-shrink:0;"></div>
-                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">START</div><div style="font-size:0.88rem;font-weight:600;">First line of code written</div></div>
+                            <div style="width:3px;height:40px;background:linear-gradient(var(--accent),#00cc88);border-radius:2px;flex-shrink:0;"></div>
+                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">START</div><div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">First line of code written</div></div>
                         </div>
                         <div style="display:flex;align-items:center;gap:12px;">
-                            <div style="width:3px;height:40px;background:linear-gradient(var(--neon-green),var(--accent));border-radius:2px;flex-shrink:0;"></div>
-                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">WEB DEV</div><div style="font-size:0.88rem;font-weight:600;">Built munch-movie platform</div></div>
+                            <div style="width:3px;height:40px;background:linear-gradient(#00cc88,#ffd166);border-radius:2px;flex-shrink:0;"></div>
+                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">WEB DEV</div><div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">Built munch-movie platform</div></div>
                         </div>
                         <div style="display:flex;align-items:center;gap:12px;">
-                            <div style="width:3px;height:40px;background:linear-gradient(var(--accent),var(--neon-pink));border-radius:2px;flex-shrink:0;"></div>
-                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">GAME DEV</div><div style="font-size:0.88rem;font-weight:600;">Expanded into Godot & 3D</div></div>
+                            <div style="width:3px;height:40px;background:linear-gradient(#ffd166,#ff2d78);border-radius:2px;flex-shrink:0;"></div>
+                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">GAME DEV</div><div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">Expanded into Godot & 3D</div></div>
                         </div>
                         <div style="display:flex;align-items:center;gap:12px;">
-                            <div style="width:3px;height:40px;background:linear-gradient(var(--neon-pink),var(--primary));border-radius:2px;flex-shrink:0;"></div>
-                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">NOW</div><div style="font-size:0.88rem;font-weight:600;">Freelance & open to collabs</div></div>
+                            <div style="width:3px;height:40px;background:linear-gradient(#ff2d78,var(--accent));border-radius:2px;flex-shrink:0;"></div>
+                            <div><div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);">NOW</div><div style="font-size:0.88rem;font-weight:600;color:var(--text-primary);">Freelance & open to collabs</div></div>
                         </div>
                     </div>
                 </div>
@@ -2201,7 +2389,7 @@
                         <div class="terminal-line">cat skills.txt</div>
                         <div class="terminal-output">Web Dev, Game Design, Blender, VFX</div>
                         <div class="terminal-line">echo $STATUS</div>
-                        <div class="terminal-output" style="color:var(--neon-green);">OPEN_TO_WORK <span class="terminal-cursor"></span></div>
+                        <div class="terminal-output" style="color:#00ff9d;">OPEN_TO_WORK <span class="terminal-cursor"></span></div>
                     </div>
                 </div>
                 <div class="bento-card span-4 avail-card">
@@ -2210,15 +2398,15 @@
                     <div class="bento-title" style="font-size:1.1rem;">Open for freelance & collabs</div>
                     <p class="bento-body" style="font-size:0.82rem;">Based in Ijebu-ode, Ogun State, Nigeria. Remote-friendly worldwide.</p>
                 </div>
-                <div class="bento-card span-4" style="background:rgba(255,209,102,0.04);border-color:rgba(255,209,102,0.15);">
+                <div class="bento-card span-4" style="background:var(--accent-dim);border-color:rgba(255,209,102,0.10);">
                     <div class="bento-label">// projects</div>
-                    <div style="font-family:var(--font-display);font-size:4rem;font-weight:800;color:var(--accent);text-shadow:0 0 20px var(--accent-glow);line-height:1;">2+</div>
-                    <div style="font-size:0.88rem;color:var(--text-muted);margin-top:6px;">Completed projects live in production</div>
+                    <div style="font-family:var(--font-display);font-size:4rem;font-weight:800;color:#ffd166;text-shadow:0 0 20px rgba(255,209,102,0.20);line-height:1;">2+</div>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);margin-top:6px;">Completed projects live in production</div>
                 </div>
-                <div class="bento-card span-4" style="background:rgba(0,255,157,0.03);border-color:rgba(0,255,157,0.12);">
+                <div class="bento-card span-4" style="background:rgba(0,255,157,0.03);border-color:rgba(0,255,157,0.08);">
                     <div class="bento-label">// satisfaction</div>
-                    <div style="font-family:var(--font-display);font-size:4rem;font-weight:800;color:var(--neon-green);text-shadow:0 0 20px rgba(0,255,157,0.3);line-height:1;">100%</div>
-                    <div style="font-size:0.88rem;color:var(--text-muted);margin-top:6px;">Client satisfaction rate</div>
+                    <div style="font-family:var(--font-display);font-size:4rem;font-weight:800;color:#00ff9d;text-shadow:0 0 20px rgba(0,255,157,0.20);line-height:1;">100%</div>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);margin-top:6px;">Client satisfaction rate</div>
                 </div>
             </div>
         </div>
@@ -2244,29 +2432,29 @@
                 </div>
                 <div class="skill-category-card">
                     <div class="cat-header">
-                        <div class="cat-icon" style="background:rgba(255,209,102,0.1);border-color:rgba(255,209,102,0.2);color:var(--accent);"><i class="fa fa-gamepad"></i></div>
+                        <div class="cat-icon" style="background:rgba(255,209,102,0.08);border-color:rgba(255,209,102,0.12);color:#ffd166;"><i class="fa fa-gamepad"></i></div>
                         <div class="cat-name">Game Development</div>
                     </div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Game Design</span><span class="skill-row-pct" style="color:var(--accent);">80%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="80"></div></div></div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Level Design</span><span class="skill-row-pct" style="color:var(--accent);">70%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="70"></div></div></div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Godot Engine</span><span class="skill-row-pct" style="color:var(--accent);">70%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="70"></div></div></div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">GDScript</span><span class="skill-row-pct" style="color:var(--accent);">40%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="40"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Game Design</span><span class="skill-row-pct" style="color:#ffd166;">80%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="80"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Level Design</span><span class="skill-row-pct" style="color:#ffd166;">70%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="70"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Godot Engine</span><span class="skill-row-pct" style="color:#ffd166;">70%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="70"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">GDScript</span><span class="skill-row-pct" style="color:#ffd166;">40%</span></div><div class="skill-track"><div class="skill-fill accent-bar" data-w="40"></div></div></div>
                 </div>
                 <div class="skill-category-card">
                     <div class="cat-header">
-                        <div class="cat-icon" style="background:rgba(0,255,157,0.08);border-color:rgba(0,255,157,0.2);color:var(--neon-green);"><i class="fa fa-film"></i></div>
+                        <div class="cat-icon" style="background:rgba(0,255,157,0.06);border-color:rgba(0,255,157,0.10);color:#00ff9d;"><i class="fa fa-film"></i></div>
                         <div class="cat-name">Animation & VFX</div>
                     </div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Blender</span><span class="skill-row-pct" style="color:var(--neon-green);">80%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="80"></div></div></div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">3D Animation</span><span class="skill-row-pct" style="color:var(--neon-green);">70%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="70"></div></div></div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">2D Animation</span><span class="skill-row-pct" style="color:var(--neon-green);">50%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="50"></div></div></div>
-                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Visual Effects</span><span class="skill-row-pct" style="color:var(--neon-green);">20%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="20"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Blender</span><span class="skill-row-pct" style="color:#00ff9d;">80%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="80"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">3D Animation</span><span class="skill-row-pct" style="color:#00ff9d;">70%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="70"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">2D Animation</span><span class="skill-row-pct" style="color:#00ff9d;">50%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="50"></div></div></div>
+                    <div class="skill-row"><div class="skill-row-top"><span class="skill-row-name">Visual Effects</span><span class="skill-row-pct" style="color:#00ff9d;">20%</span></div><div class="skill-track"><div class="skill-fill green-bar" data-w="20"></div></div></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TECH STACK (NEW) -->
+    <!-- TECH STACK -->
     <section id="tech-stack" class="section">
         <div class="section-inner">
             <div class="section-header reveal">
@@ -2274,55 +2462,46 @@
                 <h2 class="section-title">Technologies I <span class="dim">work with</span></h2>
             </div>
             <div class="tech-grid reveal">
-                <!-- Laravel -->
                 <div class="tech-card" data-color="laravel">
                     <div class="tech-icon"><i class="fab fa-laravel"></i></div>
                     <div class="tech-name">Laravel</div>
                     <div class="tech-label">PHP Framework</div>
                 </div>
-                <!-- Django -->
                 <div class="tech-card" data-color="django">
                     <div class="tech-icon"><i class="fab fa-python"></i></div>
                     <div class="tech-name">Django</div>
                     <div class="tech-label">Python Framework</div>
                 </div>
-                <!-- Python -->
                 <div class="tech-card" data-color="python">
                     <div class="tech-icon"><i class="fab fa-python"></i></div>
                     <div class="tech-name">Python</div>
                     <div class="tech-label">Programming Language</div>
                 </div>
-                <!-- Next.js -->
                 <div class="tech-card" data-color="nextjs">
                     <div class="tech-icon"><i class="fab fa-react"></i></div>
                     <div class="tech-name">Next.js</div>
                     <div class="tech-label">React Framework</div>
                 </div>
-                <!-- React -->
                 <div class="tech-card" data-color="react">
                     <div class="tech-icon"><i class="fab fa-react"></i></div>
                     <div class="tech-name">React</div>
                     <div class="tech-label">UI Library</div>
                 </div>
-                <!-- Tailwind CSS -->
                 <div class="tech-card" data-color="tailwind">
                     <div class="tech-icon"><i class="fab fa-css3-alt"></i></div>
                     <div class="tech-name">Tailwind CSS</div>
                     <div class="tech-label">CSS Framework</div>
                 </div>
-                <!-- PHP -->
                 <div class="tech-card" data-color="php">
                     <div class="tech-icon"><i class="fab fa-php"></i></div>
                     <div class="tech-name">PHP</div>
                     <div class="tech-label">Server-side Language</div>
                 </div>
-                <!-- Node.js -->
                 <div class="tech-card" data-color="nodejs">
                     <div class="tech-icon"><i class="fab fa-node-js"></i></div>
                     <div class="tech-name">Node.js</div>
                     <div class="tech-label">JavaScript Runtime</div>
                 </div>
-                <!-- Git -->
                 <div class="tech-card" data-color="git">
                     <div class="tech-icon"><i class="fab fa-git-alt"></i></div>
                     <div class="tech-name">Git</div>
@@ -2350,7 +2529,7 @@
                     <div class="project-thumb">
                         <div class="project-thumb-grid"></div>
                         <div class="project-thumb-bg">
-                            <div class="project-glow" style="background:var(--primary);"></div>
+                            <div class="project-glow" style="background:var(--accent);"></div>
                             🎬
                         </div>
                     </div>
@@ -2371,7 +2550,7 @@
                     <div class="project-thumb">
                         <div class="project-thumb-grid"></div>
                         <div class="project-thumb-bg">
-                            <div class="project-glow" style="background:var(--neon-pink);"></div>
+                            <div class="project-glow" style="background:#ff2d78;"></div>
                             💘
                         </div>
                     </div>
@@ -2413,13 +2592,13 @@
                         <div><div class="ci-label">Location</div><div class="ci-value">Ijebu-ode, Ogun State, Nigeria</div></div>
                     </div>
                     <div class="contact-info-card">
-                        <div class="ci-icon" style="color:var(--neon-green);background:rgba(0,255,157,0.08);border-color:rgba(0,255,157,0.2);"><i class="fa fa-circle"></i></div>
-                        <div><div class="ci-label">Status</div><div class="ci-value" style="color:var(--neon-green);">Available for work</div></div>
+                        <div class="ci-icon" style="color:#00ff9d;background:rgba(0,255,157,0.06);border-color:rgba(0,255,157,0.12);"><i class="fa fa-circle"></i></div>
+                        <div><div class="ci-label">Status</div><div class="ci-value" style="color:#00ff9d;">Available for work</div></div>
                     </div>
                     <div class="social-row">
                         <a href="https://github.com/mubbyomosanya-eng" target="_blank" class="social-btn"><i class="fab fa-github"></i></a>
                         <a href="https://x.com/MubbyOmosanya" target="_blank" class="social-btn"><i class="fab fa-x-twitter"></i></a>
-                        <a href="https://wa.me/2349022829616" target="_blank" class="social-btn" style="color:#25D366;border-color:rgba(37,211,102,0.3);"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://wa.me/2349022829616" target="_blank" class="social-btn" style="color:#25D366;border-color:rgba(37,211,102,0.15);"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
                 <div class="contact-form-card">
@@ -2461,7 +2640,7 @@
         <div class="footer-inner">
             <div class="footer-top">
                 <div class="footer-logo">
-                    <span style="color:var(--primary)">{</span> mubbydev <span style="color:var(--primary)">}</span><span style="color:var(--accent)">.</span>
+                    <span style="color:var(--accent)">{</span> mubbydev <span style="color:var(--accent)">}</span><span style="color:#ffd166">.</span>
                 </div>
                 <ul class="footer-nav">
                     <li><a href="#about">about</a></li>
@@ -2473,7 +2652,7 @@
             </div>
             <div class="footer-bottom">
                 <span>© <span id="currentYear"></span> Mubbydev. All rights reserved.</span>
-                <span style="color:var(--primary)">Built with <span style="color:var(--neon-pink)">♥</span> and too much caffeine.</span>
+                <span style="color:var(--accent)">Built with <span style="color:#ff2d78">♥</span> and too much caffeine.</span>
             </div>
         </div>
     </footer>
@@ -2532,6 +2711,7 @@
                 const r = trail[i].life * 4;
                 ctx.beginPath();
                 ctx.arc(trail[i].x, trail[i].y, r, 0, Math.PI * 2);
+                const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0af';
                 ctx.fillStyle = `rgba(0,170,255,${trail[i].life * 0.25})`;
                 ctx.fill();
             }
@@ -2553,6 +2733,46 @@
         }
         updateHudTime();
         setInterval(updateHudTime, 1000);
+
+        // ===== THEME TOGGLE =====
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        // Get stored theme or system preference
+        function getPreferredTheme() {
+            const stored = localStorage.getItem('theme');
+            if (stored) return stored;
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                return 'light';
+            }
+            return 'dark';
+        }
+
+        function setTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+
+        // Initial theme
+        const initialTheme = getPreferredTheme();
+        setTheme(initialTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            setTheme(next);
+        });
+
+        // Listen for system changes
+        if (window.matchMedia) {
+            const darkModeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+            darkModeMedia.addEventListener('change', (e) => {
+                // Only apply if user hasn't manually set a preference
+                if (!localStorage.getItem('theme')) {
+                    setTheme(e.matches ? 'dark' : 'light');
+                }
+            });
+        }
 
         // ===== COMMAND-K =====
         const overlay = document.getElementById('cmdoverlay');
@@ -2732,7 +2952,7 @@
                 if (window.scrollY >= s.offsetTop - 100) cur = s.id;
             });
             navLinks.forEach(a => {
-                a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--primary)' : '';
+                a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
             });
         });
     </script>
