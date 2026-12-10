@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Web Development — Mubbydev</title>
+  <meta name="description" content="Full-stack web projects by Mubbydev — AI-powered PWAs, real-time apps, and responsive websites built with JavaScript, Firebase, React and modern tooling.">
+  <meta name="author" content="Mubarak Omosanya">
+
+  <link rel="canonical" href="https://mubbydev.vercel.app/web.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Web Development — Mubbydev">
+  <meta property="og:description" content="Full-stack web projects — PWAs, real-time apps, and responsive sites.">
+  <meta property="og:url" content="https://mubbydev.vercel.app/web.html">
+  <meta property="og:image" content="https://mubbydev.vercel.app/assets/og-image.png">
+  <meta property="og:site_name" content="Mubbydev">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Web Development — Mubbydev">
+  <meta name="twitter:description" content="Full-stack web projects — PWAs, real-time apps, and responsive sites.">
+  <meta name="twitter:image" content="https://mubbydev.vercel.app/assets/og-image.png">
+  <meta name="twitter:creator" content="@MubbyOmosanya">
+
+  <meta name="theme-color" content="#0b0b0d">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b0b0d'/><path d='M22 78 L22 22 L50 58 L78 22 L78 78' fill='none' stroke='%23ff9f5c' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Web Development — Mubbydev",
+    "url": "https://mubbydev.vercel.app/web.html",
+    "isPartOf": { "@type": "WebSite", "name": "Mubbydev", "url": "https://mubbydev.vercel.app" },
+    "about": "Full-stack web development projects",
+    "author": { "@type": "Person", "name": "Mubarak Omosanya", "alternateName": "Mubbydev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Mubbydev home">
+        <svg viewBox="0 0 100 100" class="logo-mark" aria-hidden="true">
+          <path d="M22 78 L22 22 L50 58 L78 22 L78 78" />
+        </svg>
+        <span class="logo-text">Mubbydev</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/web.html">Web</a>
+        <a href="/animation.html">Animation</a>
+        <a href="/vfx.html">VFX</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" type="button">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="/contact.html" class="btn btn-primary btn-sm">Hire me</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" type="button">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile">
+      <a href="/web.html">Web</a>
+      <a href="/animation.html">Animation</a>
+      <a href="/vfx.html">VFX</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-eyebrow">Web Development</div>
+        <h1 class="page-title">
+          Websites that <em>ship</em>,<br>
+          apps that <em>work</em>.
+        </h1>
+        <p class="page-lead">
+          A selection of live products — PWAs, real-time apps, and responsive sites.
+          Every project below is in production, deployed, and usable right now.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-num">04</span>
+            <span class="stat-label">Live projects</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Deployed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">2025</span>
+            <span class="stat-label">Last shipped</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="pillars" style="padding-top: 64px;">
+      <div class="container">
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="pwa" role="tab" aria-selected="false">PWA</button>
+          <button class="filter-btn" data-filter="app" role="tab" aria-selected="false">App</button>
+          <button class="filter-btn" data-filter="site" role="tab" aria-selected="false">Site</button>
+          <button class="filter-btn" data-filter="fun" role="tab" aria-selected="false">Fun</button>
+        </div>
+
+        <div class="project-grid">
+
+          <!-- FEATURED: NexaLearn -->
+          <article class="project-card featured" data-category="pwa app" style="--project-accent: #818cf8;">
+            <div class="project-thumb">
+              <div class="thumb-bar">
+                <span></span><span></span><span></span>
+                <div class="thumb-url">nexalearn-murex.vercel.app</div>
+              </div>
+              <div class="thumb-body">
+                <div class="thumb-monogram">NL</div>
+                <span class="thumb-badge">Featured</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">NexaLearn</h2>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">
+                A mobile-first AI learning PWA for university students. Structured course lessons,
+                an AI tutor that explains topics step by step, AI-generated practice quizzes, and
+                a global leaderboard. Progress is saved locally, the app installs to the home screen,
+                and an offline tutor fallback kicks in when there's no connection. The Groq API key
+                stays server-side behind a secure backend, so nothing sensitive touches the client.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">PWA</span>
+                <span class="project-tag">Groq AI</span>
+                <span class="project-tag">Cloudflare Worker</span>
+                <span class="project-tag">Service Worker</span>
+              </div>
+              <div class="project-links">
+                <a href="https://nexalearn-murex.vercel.app" target="_blank" rel="noopener" class="project-link primary">
+                  Visit site <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Anonymous Chat -->
+          <article class="project-card" data-category="app" style="--project-accent: #a78bfa;">
+            <div class="project-thumb">
+              <div class="thumb-bar">
+                <span></span><span></span><span></span>
+                <div class="thumb-url">anonchat-liart.vercel.app</div>
+              </div>
+              <div class="thumb-body">
+                <div class="thumb-monogram">AC</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Anonymous Chat</h2>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">
+                A real-time chat app with a single public room. Sign in with email or Google,
+                post under a username you choose, reply to and edit messages, and get notified
+                when new ones arrive. Font, accent colour and background are all customisable,
+                and the app installs to the home screen.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">Firebase</span>
+                <span class="project-tag">Realtime DB</span>
+                <span class="project-tag">Auth</span>
+              </div>
+              <div class="project-links">
+                <a href="https://anonchat-liart.vercel.app" target="_blank" rel="noopener" class="project-link">
+                  Visit site <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Munch Movie -->
+          <article class="project-card" data-category="site" style="--project-accent: #38bdf8;">
+            <div class="project-thumb">
+              <div class="thumb-bar">
+                <span></span><span></span><span></span>
+                <div class="thumb-url">munch-movie-eta.vercel.app</div>
+              </div>
+              <div class="thumb-body">
+                <div class="thumb-monogram">MM</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Munch Movie</h2>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">
+                A responsive movie catalog site. Browse, search, and discover films with a clean
+                modern UI. Data is served from a local JSON file, so the whole thing is fast and
+                deployable anywhere.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">HTML / CSS</span>
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">JSON</span>
+              </div>
+              <div class="project-links">
+                <a href="https://munch-movie-eta.vercel.app" target="_blank" rel="noopener" class="project-link">
+                  Visit site <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Crush Calculator -->
+          <article class="project-card" data-category="fun site" style="--project-accent: #f472b6;">
+            <div class="project-thumb">
+              <div class="thumb-bar">
+                <span></span><span></span><span></span>
+                <div class="thumb-url">mycrushcalculator-z.vercel.app</div>
+              </div>
+              <div class="thumb-body">
+                <div class="thumb-monogram">CC</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Crush Calculator</h2>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">
+                A playful site built for entertainment — boosts friendship and family bonding with
+                a fun compatibility experience. Small, fast, and surprisingly shareable.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">HTML / CSS</span>
+                <span class="project-tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://mycrushcalculator-z.vercel.app" target="_blank" rel="noopener" class="project-link">
+                  Visit site <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title">How I <em>work</em></h2>
+        </div>
+
+        <div class="process-grid reveal-stagger">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Discover</h3>
+            <p class="step-desc">Understand the goal, the audience, and what "done" looks like before a line of code is written.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Design</h3>
+            <p class="step-desc">Wireframes, layout, and design direction — aligned with the brand and the content.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Build</h3>
+            <p class="step-desc">Clean, semantic, accessible code. Deployed continuously. Tested on real devices.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Ship</h3>
+            <p class="step-desc">Hand-off with documentation, analytics, and post-launch support as needed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2 class="cta-title">Have a project <em>in mind</em>?</h2>
+        <p class="cta-lead">Whether it's a landing page or a full-stack app, I'd love to hear about it.</p>
+        <a href="/contact.html" class="btn btn-primary btn-lg">Start a project</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-text">Mubbydev</span>
+          <p>Developer · Animator · VFX Artist</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/web.html">Web</a>
+          <a href="/animation.html">Animation</a>
+          <a href="/vfx.html">VFX</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+        <div class="footer-social">
+          <a href="https://github.com/mubbyomosanya-eng" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://x.com/MubbyOmosanya" target="_blank" rel="noopener">X</a>
+          <a href="https://wa.me/2349022829616" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Mubbydev. All rights reserved.</span>
+        <span>Built with care in Lagos, NG.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
