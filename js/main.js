@@ -153,3 +153,28 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     if (href && href === path) a.classList.add('active');
   });
 })();
+
+/* ============================================================
+   PROJECT FILTER (used on web / animation / vfx pages)
+   ============================================================ */
+document.querySelectorAll('.filter-bar').forEach(bar => {
+  bar.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+
+    const filter = btn.dataset.filter;
+
+    bar.querySelectorAll('.filter-btn').forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+
+    const grid = bar.parentElement.querySelector('.project-grid');
+    grid?.querySelectorAll('[data-category]').forEach(card => {
+      const cats = (card.dataset.category || '').split(/\s+/);
+      const show = filter === 'all' || cats.includes(filter);
+      card.classList.toggle('hidden', !show);
+    });
+  });
+});
