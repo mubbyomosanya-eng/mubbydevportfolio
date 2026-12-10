@@ -1,0 +1,155 @@
+/* ============================================================
+   THEME MANAGEMENT
+   ============================================================ */
+const html = document.documentElement;
+const STORAGE_KEY = 'theme';
+const THEME_COLORS = { dark: '#0b0b0d', light: '#faf9f6' };
+
+function getSystemTheme() {
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+function getStoredTheme() {
+  try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
+}
+
+function setTheme(theme, persist = true) {
+  html.setAttribute('data-theme', theme);
+  if (persist) {
+    try { localStorage.setItem(STORAGE_KEY, theme); } catch {}
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = THEME_COLORS[theme] || THEME_COLORS.dark;
+}
+
+(function initTheme() {
+  setTheme(getStoredTheme() || getSystemTheme(), false);
+
+  // Follow system when user hasn't explicitly chosen
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+    if (!getStoredTheme()) setTheme(e.matches ? 'light' : 'dark', false);
+  });
+})();
+
+document.getElementById('themeToggle')?.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+
+if (menuToggle && mobileMenu) {
+  const setOpen = (open) => {
+    mobileMenu.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  menuToggle.addEventListener('click', () => {
+    setOpen(!mobileMenu.classList.contains('open'));
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) setOpen(false);
+  });
+}
+
+/* ============================================================
+   WELCOME ANIMATION
+   ============================================================ */
+(function initWelcome() {
+  const welcome = document.getElementById('welcome');
+  if (!welcome) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  try { seen = sessionStorage.getItem('welcome-seen') === '1'; } catch {}
+
+  if (seen || reduced) { welcome.remove(); return; }
+
+  try { sessionStorage.setItem('welcome-seen', '1'); } catch {}
+
+  let dismissed = false;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    welcome.classList.add('leaving');
+    setTimeout(() => welcome.remove(), 500);
+  };
+
+  document.getElementById('welcome-skip')?.addEventListener('click', dismiss);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') dismiss();
+  });
+
+  setTimeout(dismiss, 2600);
+})();
+
+/* ============================================================
+   SUBTLE 3D TILT (desktop only, respects reduced motion)
+   ============================================================ */
+(function initTilt() {
+  if (window.matchMedia('(hover: none)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const MAX = 4;
+
+  document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('mouseenter', () => { el.style.willChange = 'transform'; });
+    el.addEventListener('mousemove', e => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform =
+        `perspective(1000px) rotateX(${(-y * MAX).toFixed(2)}deg) rotateY(${(x * MAX).toFixed(2)}deg)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+      el.style.willChange = '';
+    });
+  });
+})();
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+(function initReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+})();
+
+/* ============================================================
+   FOOTER YEAR
+   ============================================================ */
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ============================================================
+   ACTIVE NAV (by pathname)
+   ============================================================ */
+(function setActiveNav() {
+  const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  document.querySelectorAll('.nav-desktop a, .footer-nav a').forEach(a => {
+    const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
+    if (href && href === path) a.classList.add('active');
+  });
+})();
