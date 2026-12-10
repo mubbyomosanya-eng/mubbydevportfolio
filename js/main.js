@@ -155,7 +155,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
 
 /* ============================================================
-   PROJECT FILTER (used on web / animation / vfx pages)
+   FILTER BAR (web / animation / vfx pages)
    ============================================================ */
 document.querySelectorAll('.filter-bar').forEach(bar => {
   bar.addEventListener('click', e => {
@@ -170,8 +170,8 @@ document.querySelectorAll('.filter-bar').forEach(bar => {
       b.setAttribute('aria-selected', String(active));
     });
 
-    const grid = bar.parentElement.querySelector('.project-grid');
-    grid?.querySelectorAll('[data-category]').forEach(card => {
+    const scope = bar.closest('.filter-scope') || bar.parentElement;
+    scope.querySelectorAll('[data-category]').forEach(card => {
       const cats = (card.dataset.category || '').split(/\s+/);
       const show = filter === 'all' || cats.includes(filter);
       card.classList.toggle('hidden', !show);
