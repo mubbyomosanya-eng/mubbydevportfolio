@@ -178,3 +178,63 @@ document.querySelectorAll('.filter-bar').forEach(bar => {
     });
   });
 });
+
+/* ============================================================
+   BEFORE / AFTER SLIDER (vfx page)
+   Pointer + touch + keyboard accessible. No dependencies.
+   ============================================================ */
+document.querySelectorAll('.ba-slider').forEach(slider => {
+  const handle = slider.querySelector('.ba-handle');
+  const before = slider.querySelector('.ba-before');
+  if (!handle || !before) return;
+
+  let pos = 50;
+  let dragging = false;
+
+  const setPos = (p) => {
+    pos = Math.max(0, Math.min(100, p));
+    handle.style.left = pos + '%';
+    before.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+    handle.setAttribute('aria-valuenow', String(Math.round(pos)));
+  };
+
+  // Initialize — matches the CSS default
+  setPos(50);
+
+  const updateFromClientX = (clientX) => {
+    const rect = slider.getBoundingClientRect();
+    if (rect.width === 0) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPos(pct);
+  };
+
+  // Pointer events (covers mouse, touch, pen)
+  slider.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    try { slider.setPointerCapture(e.pointerId); } catch {}
+    updateFromClientX(e.clientX);
+    e.preventDefault();
+  });
+
+  slider.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    updateFromClientX(e.clientX);
+  });
+
+  const endDrag = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    try { slider.releasePointerCapture(e.pointerId); } catch {}
+  };
+  slider.addEventListener('pointerup', endDrag);
+  slider.addEventListener('pointercancel', endDrag);
+
+  // Keyboard (handle is focusable, role=slider)
+  handle.addEventListener('keydown', (e) => {
+    const STEP = e.shiftKey ? 10 : 2;
+    if (e.key === 'ArrowLeft') { setPos(pos - STEP); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setPos(pos + STEP); e.preventDefault(); }
+    else if (e.key === 'Home') { setPos(0); e.preventDefault(); }
+    else if (e.key === 'End') { setPos(100); e.preventDefault(); }
+  });
+});
