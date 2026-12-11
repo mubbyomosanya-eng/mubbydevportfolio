@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://mubbydev.vercel.app/sitemap.xml
+Sitemap: https://mubbydevportfolio.vercel.app/sitemap.xml
