@@ -25,7 +25,6 @@ function setTheme(theme, persist = true) {
 (function initTheme() {
   setTheme(getStoredTheme() || getSystemTheme(), false);
 
-  // Follow system when user hasn't explicitly chosen
   window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
     if (!getStoredTheme()) setTheme(e.matches ? 'light' : 'dark', false);
   });
@@ -63,7 +62,7 @@ if (menuToggle && mobileMenu) {
 }
 
 /* ============================================================
-   WELCOME ANIMATION
+   WELCOME ANIMATION (index page only)
    ============================================================ */
 (function initWelcome() {
   const welcome = document.getElementById('welcome');
@@ -94,7 +93,7 @@ if (menuToggle && mobileMenu) {
 })();
 
 /* ============================================================
-   SUBTLE 3D TILT (desktop only, respects reduced motion)
+   SUBTLE 3D TILT (desktop only)
    ============================================================ */
 (function initTilt() {
   if (window.matchMedia('(hover: none)').matches) return;
@@ -138,23 +137,6 @@ if (menuToggle && mobileMenu) {
 })();
 
 /* ============================================================
-   FOOTER YEAR
-   ============================================================ */
-const yearEl = document.getElementById('year');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-/* ============================================================
-   ACTIVE NAV (by pathname)
-   ============================================================ */
-(function setActiveNav() {
-  const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  document.querySelectorAll('.nav-desktop a, .footer-nav a').forEach(a => {
-    const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
-    if (href && href === path) a.classList.add('active');
-  });
-})();
-
-/* ============================================================
    FILTER BAR (web / animation / vfx pages)
    ============================================================ */
 document.querySelectorAll('.filter-bar').forEach(bar => {
@@ -181,7 +163,6 @@ document.querySelectorAll('.filter-bar').forEach(bar => {
 
 /* ============================================================
    BEFORE / AFTER SLIDER (vfx page)
-   Pointer + touch + keyboard accessible. No dependencies.
    ============================================================ */
 document.querySelectorAll('.ba-slider').forEach(slider => {
   const handle = slider.querySelector('.ba-handle');
@@ -198,7 +179,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
     handle.setAttribute('aria-valuenow', String(Math.round(pos)));
   };
 
-  // Initialize — matches the CSS default
   setPos(50);
 
   const updateFromClientX = (clientX) => {
@@ -208,7 +188,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
     setPos(pct);
   };
 
-  // Pointer events (covers mouse, touch, pen)
   slider.addEventListener('pointerdown', (e) => {
     dragging = true;
     try { slider.setPointerCapture(e.pointerId); } catch {}
@@ -229,7 +208,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
   slider.addEventListener('pointerup', endDrag);
   slider.addEventListener('pointercancel', endDrag);
 
-  // Keyboard (handle is focusable, role=slider)
   handle.addEventListener('keydown', (e) => {
     const STEP = e.shiftKey ? 10 : 2;
     if (e.key === 'ArrowLeft') { setPos(pos - STEP); e.preventDefault(); }
@@ -241,7 +219,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
 
 /* ============================================================
    SKILL BARS (about page)
-   Animate width when the group scrolls into view.
    ============================================================ */
 (function initSkillBars() {
   const groups = document.querySelectorAll('.skill-bars');
@@ -276,7 +253,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
 /* ============================================================
    CONTACT FORM (contact page)
    Builds a mailto: link with everything pre-filled.
-   No third party, no backend — the visitor's email app opens.
    ============================================================ */
 (function initContactForm() {
   const form = document.getElementById('contactForm');
@@ -322,7 +298,7 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
       `Name: ${name}\n` +
       `Email: ${email}\n\n` +
       `${message}\n\n` +
-      `— Sent from mubbydev.vercel.app`;
+      `— Sent from mubbydevportfolio.vercel.app`;
 
     const mailto =
       `mailto:${TARGET_EMAIL}` +
@@ -331,12 +307,10 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
 
     setStatus('info', 'Opening your email app — click Send there to complete.');
 
-    // Give the status a beat to be seen, then hand off to the OS
     setTimeout(() => {
       window.location.href = mailto;
     }, 300);
 
-    // Best-effort: mark as done after a few seconds
     setTimeout(() => {
       setStatus('success',
         'If your email app didn\'t open, copy the address below and send manually. ' +
@@ -344,7 +318,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
     }, 4000);
   });
 
-  // Auto-clear status when the user starts editing again
   form.querySelectorAll('input, textarea').forEach(el => {
     el.addEventListener('input', () => {
       if (status.style.display === 'block' && status.classList.contains('error')) {
@@ -356,7 +329,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
 
 /* ============================================================
    COPY EMAIL BUTTON (contact page)
-   Falls back gracefully when clipboard API is unavailable.
    ============================================================ */
 (function initCopyEmail() {
   const btn = document.getElementById('copyEmail');
@@ -386,7 +358,6 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
       }
       throw new Error('clipboard unavailable');
     } catch {
-      // Fallback: select the visible email text so user can copy manually
       const card = btn.closest('.contact-card');
       const valueEl = card?.querySelector('.contact-value');
       if (valueEl) {
@@ -400,5 +371,22 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
         flash('Copy failed', false);
       }
     }
+  });
+})();
+
+/* ============================================================
+   FOOTER YEAR
+   ============================================================ */
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ============================================================
+   ACTIVE NAV (by pathname)
+   ============================================================ */
+(function setActiveNav() {
+  const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  document.querySelectorAll('.nav-desktop a, .footer-nav a').forEach(a => {
+    const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
+    if (href && href === path) a.classList.add('active');
   });
 })();
