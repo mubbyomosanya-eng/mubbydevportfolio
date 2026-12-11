@@ -272,3 +272,133 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
     io.observe(group);
   });
 })();
+
+/* ============================================================
+   CONTACT FORM (contact page)
+   Builds a mailto: link with everything pre-filled.
+   No third party, no backend — the visitor's email app opens.
+   ============================================================ */
+(function initContactForm() {
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  if (!form || !status) return;
+
+  const TARGET_EMAIL = 'mubbyomosanya@gmail.com';
+
+  const setStatus = (type, message) => {
+    status.className = 'form-status ' + type;
+    status.textContent = message;
+    status.style.display = 'block';
+  };
+
+  const clearStatus = () => {
+    status.style.display = 'none';
+    status.textContent = '';
+    status.className = 'form-status';
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim() || 'Portfolio enquiry';
+    const message = form.message.value.trim();
+
+    if (!name || !email || !message) {
+      setStatus('error', 'Please fill in your name, email, and message.');
+      return;
+    }
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailOk) {
+      setStatus('error', 'That email address doesn\'t look right — please double-check it.');
+      return;
+    }
+
+    const body =
+      `Hi Mubarak,\n\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n\n` +
+      `${message}\n\n` +
+      `— Sent from mubbydev.vercel.app`;
+
+    const mailto =
+      `mailto:${TARGET_EMAIL}` +
+      `?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+
+    setStatus('info', 'Opening your email app — click Send there to complete.');
+
+    // Give the status a beat to be seen, then hand off to the OS
+    setTimeout(() => {
+      window.location.href = mailto;
+    }, 300);
+
+    // Best-effort: mark as done after a few seconds
+    setTimeout(() => {
+      setStatus('success',
+        'If your email app didn\'t open, copy the address below and send manually. ' +
+        'I\'ll reply within 24 hours.');
+    }, 4000);
+  });
+
+  // Auto-clear status when the user starts editing again
+  form.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      if (status.style.display === 'block' && status.classList.contains('error')) {
+        clearStatus();
+      }
+    });
+  });
+})();
+
+/* ============================================================
+   COPY EMAIL BUTTON (contact page)
+   Falls back gracefully when clipboard API is unavailable.
+   ============================================================ */
+(function initCopyEmail() {
+  const btn = document.getElementById('copyEmail');
+  if (!btn) return;
+
+  const EMAIL = 'mubbyomosanya@gmail.com';
+  const original = btn.textContent;
+
+  const flash = (label, ok = true) => {
+    btn.textContent = label;
+    btn.classList.toggle('copied', ok);
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 1800);
+  };
+
+  btn.addEventListener('click', async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(EMAIL);
+        flash('Copied ✓');
+        return;
+      }
+      throw new Error('clipboard unavailable');
+    } catch {
+      // Fallback: select the visible email text so user can copy manually
+      const card = btn.closest('.contact-card');
+      const valueEl = card?.querySelector('.contact-value');
+      if (valueEl) {
+        const range = document.createRange();
+        range.selectNodeContents(valueEl);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        flash('Press Ctrl+C');
+      } else {
+        flash('Copy failed', false);
+      }
+    }
+  });
+})();
