@@ -1834,3 +1834,93 @@
   .socials { flex-wrap: wrap; }
   .social-link { flex: 1 1 calc(50% - 4px); min-width: 120px; }
 }
+
+
+/* ============================================================
+   404 PAGE — big number · message · quick links
+   ============================================================ */
+
+.error-page {
+  min-height: calc(100vh - 320px);
+  display: grid;
+  place-items: center;
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.error-page::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 65%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+.error-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.error-num {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 18vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 80px color-mix(in srgb, var(--accent) 35%, transparent);
+  margin-bottom: 16px;
+}
+.error-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.error-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+.error-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.error-links {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.error-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.error-links a:hover {
+  color: var(--accent);
+  background: var(--accent-muted);
+}
+
+@media (max-width: 640px) {
+  .error-page { padding: 48px 0; min-height: calc(100vh - 280px); }
+  .error-actions { flex-direction: column; }
+  .error-actions .btn { width: 100%; }
+}
