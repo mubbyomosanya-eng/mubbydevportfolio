@@ -238,3 +238,37 @@ document.querySelectorAll('.ba-slider').forEach(slider => {
     else if (e.key === 'End') { setPos(100); e.preventDefault(); }
   });
 });
+
+/* ============================================================
+   SKILL BARS (about page)
+   Animate width when the group scrolls into view.
+   ============================================================ */
+(function initSkillBars() {
+  const groups = document.querySelectorAll('.skill-bars');
+  if (!groups.length) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  groups.forEach(group => {
+    const bars = group.querySelectorAll('.skill-fill[data-w]');
+    if (!bars.length) return;
+
+    if (reduced) {
+      bars.forEach(b => { b.style.width = b.dataset.w + '%'; });
+      return;
+    }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          bars.forEach((b, i) => {
+            setTimeout(() => { b.style.width = b.dataset.w + '%'; }, i * 80);
+          });
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    io.observe(group);
+  });
+})();
